@@ -1,0 +1,20 @@
+.navTabs {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  list-style: none;
+  gap: 30px;
+}
+
+.navItem {
+  cursor: pointer;
+  font-family: "Gochi Hand", cursive;
+  font-size: 20px;
+  padding: 10px 20px;
+  margin-top: 10px;
+  transition: border-color 0.3s;
+}
+
+.navItem span {
+  color: gray;
+}

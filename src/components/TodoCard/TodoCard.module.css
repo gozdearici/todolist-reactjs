@@ -1,0 +1,19 @@
+.todoListItem {
+  display: flex;
+  flex-direction: row;
+  padding: 10px;
+  justify-content: space-between;
+  align-items: center;
+  border: none;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2), inset 0 2px 4px rgba(255, 255, 255, 0.2),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+  width: 80%;
+  margin: auto 36px;
+  text-align: left;
+}
+
+.todoEditIcons {
+  display: flex;
+  gap: 5px;
+}

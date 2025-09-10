@@ -1,0 +1,88 @@
+.inputWrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin: 20px;
+}
+
+.inputElement {
+  width: 80%;
+  height: 56px;
+  font-family: "Gochi Hand", cursive;
+  font-size: 20px;
+  padding-left: 20px;
+  box-sizing: border-box;
+  border: none;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2), inset 0 2px 4px rgba(255, 255, 255, 0.2),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+.inputElement:focus {
+  outline: none;
+}
+
+.inputElement::placeholder {
+  font-family: "Gochi Hand", cursive;
+  font-size: 20px;
+}
+
+.submitButton {
+  background: linear-gradient(135deg, #ff7a8f 0%, #ff597a 40%, #ff597a 60%, #ff2a55 100%);
+  color: #ffffff; /* Beyaz yazı */
+  border: none;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+/* Hover efekti */
+.submitButton:hover,
+.submitButton:focus {
+  transform: translateY(-2px); /* Hafif yukarı kayma efekti */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(135deg, #ffafc1 0%, #ff8aa0 26%, #ff4a6c 60%, #ff2a55 100%);
+  outline: none;
+  border: none;
+}
+
+/* Active tıklama efekti */
+.submitButton:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.submitButton::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 50%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: skewX(-25deg);
+  opacity: 0;
+}
+
+.submitButton:hover::after {
+  opacity: 1;
+  overflow: hidden;
+  animation: glance 1s forwards;
+}
+
+@keyframes glance {
+  0% {
+    left: -50%;
+  }
+  100% {
+    left: 125%;
+  }
+}
