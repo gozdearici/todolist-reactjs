@@ -3,6 +3,7 @@ import style from "./TodoCard.module.css";
 
 const TodoCard = (props) => {
   const { handleDeleteTodo, handleCompleteTodo, todoIndex, todo } = props;
+  const completedDate = todo.completedAt !== "Not completed yet" ? new Date(todo.completedAt) : null;
 
   return (
     <li
@@ -43,7 +44,7 @@ const TodoCard = (props) => {
         </p>
         <p className={`${style.todoListCompletedDate} ${todo.isCompleted ? style.completedTask : ""}`}>
           <span className={style.todoListCompletedDateHeader}>PF: </span>
-          {todo.completedAt < new Date().toLocaleString() ? todo.completedAt : "Not completed yet"}
+          {completedDate ? completedDate.toLocaleString() : "Not completed yet"}
         </p>
       </div>
     </li>
