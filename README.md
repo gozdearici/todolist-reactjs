@@ -12,7 +12,7 @@ All todos are stored in **localStorage**, so your list will be saved even after 
 
 ## ✨ Features
 
-- ➕ **Add new todos**
+- ➕ **Add new todos by using add button or pressing enter key**
 - ✅ **Mark todos as completed / uncompleted**
 - 🗑 **Delete todos**
 - 📂 **Tabs for filtering**: All / Active / Completed
