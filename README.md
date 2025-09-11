@@ -74,7 +74,9 @@ src/
 Vite ⚡
 
 React ⚛️
+
 CSS Modules 🎨
+
 Font Awesome 🔥
 
 ---
