@@ -65,7 +65,7 @@ src/
 
 ## 🖼 Preview
 
-![Todo App Demo](./assets/demo.gif)
+![Todo App Demo](./src/assets/demo.gif)
 
 ---
 
