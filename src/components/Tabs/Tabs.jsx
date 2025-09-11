@@ -17,7 +17,7 @@ const Tabs = ({ todos, selectedTab, setSelectedTab }) => {
 
           return (
             <button
-              className={`${style.navItem} ${tab === selectedTab ? "tabSelected" : " "}`}
+              className={`${style.navItem} ${tab === selectedTab ? style.tabSelected : ""}`}
               key={index}
               onClick={() => setSelectedTab(tab)}
             >
@@ -26,7 +26,6 @@ const Tabs = ({ todos, selectedTab, setSelectedTab }) => {
           );
         })}
       </nav>
-      <hr />
     </>
   );
 };

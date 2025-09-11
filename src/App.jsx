@@ -6,16 +6,22 @@ import TodoList from "../src/components/TodoList/TodoList";
 import Tabs from "./components/Tabs/Tabs";
 
 function App() {
+  const now = new Date();
   const [todos, setTodos] = useState([
     {
       task: "Hello, this is your first task. Click the check icon to complete it or the trash icon to delete it.",
       isCompleted: false,
+      createdAt: now.toLocaleString(),
+      completedAt: "Not completed yet",
     },
   ]);
   const [selectedTab, setSelectedTab] = useState("All");
 
   const handleAddTodo = (newTodo) => {
-    const newTodoList = [...todos, { task: newTodo, isCompleted: false }];
+    const newTodoList = [
+      ...todos,
+      { task: newTodo, isCompleted: false, createdAt: now.toLocaleString(), completedAt: "Not completed yet" },
+    ];
     setTodos(newTodoList);
     handleSaveData(newTodoList);
   };
@@ -23,7 +29,11 @@ function App() {
   const handleCompleteTodo = (index) => {
     let newTodoList = todos.map((todo, todoIndex) => {
       if (todoIndex === index) {
-        return { ...todo, isCompleted: !todo.isCompleted };
+        return {
+          ...todo,
+          isCompleted: !todo.isCompleted,
+          completedAt: !todo.isCompleted ? now.toLocaleString() : "Not completed yet",
+        };
       }
       return todo;
     });
