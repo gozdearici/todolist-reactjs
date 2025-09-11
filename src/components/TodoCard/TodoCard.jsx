@@ -10,15 +10,15 @@ const TodoCard = (props) => {
       key={todoIndex}
       style={todo.isCompleted ? { textDecoration: "line-through" } : {}}
     >
-      {todo.task}
       <div className={style.todoEditIcons}>
-        <button onClick={() => handleCompleteTodo(todoIndex)}>
-          <i className="fa-solid fa-circle-check"></i>
+        <button className={style.todoEditButton} onClick={() => handleCompleteTodo(todoIndex)}>
+          {todo.isCompleted ? <i class="fa-solid fa-circle-xmark"></i> : <i className="fa-solid fa-circle-check"></i>}
         </button>
-        <button onClick={() => handleDeleteTodo(todoIndex)}>
+        <button className={style.todoEditButton} onClick={() => handleDeleteTodo(todoIndex)}>
           <i className="fa-solid fa-trash"></i>
         </button>
       </div>
+      <p className={style.todoListText}>{todo.task}</p>
     </li>
   );
 };

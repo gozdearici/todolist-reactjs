@@ -1,7 +1,18 @@
 .todoListContainer {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
+  flex-direction: row;
   font-family: "Gochi Hand", cursive;
   font-size: 20px;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 30px;
+  padding: 0;
+}
+
+@media (max-width: 768px) {
+  .todoListContainer {
+    flex-direction: column;
+    align-items: center;
+    margin: 10px;
+  }
 }
