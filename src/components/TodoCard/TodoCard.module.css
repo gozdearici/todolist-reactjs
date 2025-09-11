@@ -96,7 +96,7 @@
   }
 
   .todoListText {
-    font-size: 16px;
+    font-size: 20px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -112,7 +112,7 @@
   }
 
   .todoListText {
-    font-size: 18px;
+    font-size: 20px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
