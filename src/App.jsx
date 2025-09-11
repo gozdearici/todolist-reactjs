@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import TodoInput from "../src/components/TodoInput/TodoInput";
 import TodoList from "../src/components/TodoList/TodoList";
 import Tabs from "./components/Tabs/Tabs";
+import Footer from "./components/Footer/Footer";
 
 function App() {
   const [todos, setTodos] = useState([
@@ -80,6 +81,7 @@ function App() {
           handleCompleteTodo={handleCompleteTodo}
         />
       </main>
+      <Footer />
     </>
   );
 }

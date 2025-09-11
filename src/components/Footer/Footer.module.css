@@ -1,0 +1,24 @@
+.footer {
+  width: 100%;
+  text-align: center;
+  background: linear-gradient(135deg, #f5aac1, #f7d6e0);
+  color: #fff;
+  font-size: 18px;
+  font-family: "Caveat Brush", cursive;
+  font-weight: 500;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+}
+
+.author {
+  font-weight: bold;
+  text-decoration: underline;
+  color: #fff;
+  transition: color 0.3s;
+}
+
+.author:hover {
+  color: #ffeaea;
+}
