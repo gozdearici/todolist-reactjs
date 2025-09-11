@@ -72,6 +72,7 @@ src/
 ## 🛠 Built With
 
 Vite ⚡
+
 React ⚛️
 CSS Modules 🎨
 Font Awesome 🔥
