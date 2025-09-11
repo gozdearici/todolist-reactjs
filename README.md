@@ -1,7 +1,7 @@
 # 📝 React Todo App
 
-![React](https://img.shields.io/badge/React-18.2.0-blue?logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-4.4.9-brightgreen?logo=vite)
+![React](https://img.shields.io/badge/React-19.1.1-blue?logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-7.1.2-brightgreen?logo=vite)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow?logo=javascript&logoColor=black)
 
 A simple and interactive **Todo List Application** built with **Vite + React + JavaScript**.  
