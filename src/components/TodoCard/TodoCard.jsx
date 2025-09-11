@@ -3,7 +3,6 @@ import style from "./TodoCard.module.css";
 
 const TodoCard = (props) => {
   const { handleDeleteTodo, handleCompleteTodo, todoIndex, todo } = props;
-  const now = new Date();
 
   return (
     <li
@@ -19,13 +18,17 @@ const TodoCard = (props) => {
         <div className={style.todoEditIcons}>
           <button
             className={`${style.todoEditButton} ${todo.isCompleted ? style.completedTask : ""}`}
-            onClick={() => handleCompleteTodo(todoIndex)}
+            onClick={() => handleCompleteTodo(todo.id)}
           >
-            {todo.isCompleted ? <i class="fa-solid fa-circle-xmark"></i> : <i className="fa-solid fa-circle-check"></i>}
+            {todo.isCompleted ? (
+              <i className="fa-solid fa-circle-xmark"></i>
+            ) : (
+              <i className="fa-solid fa-circle-check"></i>
+            )}
           </button>
           <button
             className={`${style.todoEditButton} ${todo.isCompleted ? style.completedTask : ""}`}
-            onClick={() => handleDeleteTodo(todoIndex)}
+            onClick={() => handleDeleteTodo(todo.id)}
           >
             <i className="fa-solid fa-trash"></i>
           </button>
@@ -40,7 +43,7 @@ const TodoCard = (props) => {
         </p>
         <p className={`${style.todoListCompletedDate} ${todo.isCompleted ? style.completedTask : ""}`}>
           <span className={style.todoListCompletedDateHeader}>PF: </span>
-          {todo.completedAt < now.toLocaleString() ? todo.completedAt : "Not completed yet"}
+          {todo.completedAt < new Date().toLocaleString() ? todo.completedAt : "Not completed yet"}
         </p>
       </div>
     </li>

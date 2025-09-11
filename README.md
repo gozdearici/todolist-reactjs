@@ -1,12 +1,81 @@
-# React + Vite
+# 📝 React Todo App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![React](https://img.shields.io/badge/React-18.2.0-blue?logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-4.4.9-brightgreen?logo=vite)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow?logo=javascript&logoColor=black)
 
-Currently, two official plugins are available:
+A simple and interactive **Todo List Application** built with **Vite + React + JavaScript**.  
+You can add, complete, delete, and filter tasks with a clean and user-friendly UI.  
+All todos are stored in **localStorage**, so your list will be saved even after refreshing the page.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## ✨ Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- ➕ **Add new todos**
+- ✅ **Mark todos as completed / uncompleted**
+- 🗑 **Delete todos**
+- 📂 **Tabs for filtering**: All / Active / Completed
+- ⏰ **Timestamps**: shows when a todo was created and when it was completed
+- 💾 **Persistent storage** with localStorage
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/your-username/todo-app.git
+cd todo-app
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Run the project
+
+```bash
+npm run dev
+```
+
+The app will be available at 👉 http://localhost:5173
+
+---
+
+## 📂 Project Structure
+
+```css
+src/
+ ├── components/
+ │   ├── Header/
+ │   ├── Tabs/
+ │   ├── TodoInput/
+ │   ├── TodoList/
+ │   └── TodoCard/
+ ├── App.jsx
+ ├── App.css
+ └── main.jsx
+```
+
+---
+
+## 🖼 Preview
+
+![Todo App Demo](./assets/demo.gif)
+
+---
+
+## 🛠 Built With
+
+Vite ⚡
+React ⚛️
+CSS Modules 🎨
+Font Awesome 🔥
+
+---
+
+![Made by Gözde Yıldız](https://img.shields.io/badge/Made%20by-G%C3%B6zde%20Y%C4%B1ld%C4%B1z-pink)

@@ -6,47 +6,51 @@ import TodoList from "../src/components/TodoList/TodoList";
 import Tabs from "./components/Tabs/Tabs";
 
 function App() {
-  const now = new Date();
   const [todos, setTodos] = useState([
     {
+      id: crypto.randomUUID(),
       task: "Hello, this is your first task. Click the check icon to complete it or the trash icon to delete it.",
       isCompleted: false,
-      createdAt: now.toLocaleString(),
+      createdAt: new Date().toLocaleString(),
       completedAt: "Not completed yet",
     },
   ]);
   const [selectedTab, setSelectedTab] = useState("All");
 
   const handleAddTodo = (newTodo) => {
+    const now = new Date();
     const newTodoList = [
       ...todos,
-      { task: newTodo, isCompleted: false, createdAt: now.toLocaleString(), completedAt: "Not completed yet" },
+      {
+        id: crypto.randomUUID(),
+        task: newTodo,
+        isCompleted: false,
+        createdAt: now.toLocaleString(),
+        completedAt: "Not completed yet",
+      },
     ];
     setTodos(newTodoList);
     handleSaveData(newTodoList);
   };
 
-  const handleCompleteTodo = (index) => {
-    let newTodoList = todos.map((todo, todoIndex) => {
-      if (todoIndex === index) {
-        return {
-          ...todo,
-          isCompleted: !todo.isCompleted,
-          completedAt: !todo.isCompleted ? now.toLocaleString() : "Not completed yet",
-        };
-      }
-      return todo;
+  const handleCompleteTodo = (id) => {
+    const newTodoList = todos.map((todo) => {
+      if (todo.id !== id) return todo;
+
+      const now = new Date();
+      return {
+        ...todo,
+        isCompleted: !todo.isCompleted,
+        completedAt: !todo.isCompleted ? now.toLocaleString() : "Not completed yet",
+      };
     });
 
     setTodos(newTodoList);
     handleSaveData(newTodoList);
   };
 
-  const handleDeleteTodo = (index) => {
-    let newTodoList = todos.filter((todo, todosIndex) => {
-      return todosIndex !== index;
-    });
-
+  const handleDeleteTodo = (id) => {
+    const newTodoList = todos.filter((todo) => todo.id !== id);
     setTodos(newTodoList);
     handleSaveData(newTodoList);
   };
