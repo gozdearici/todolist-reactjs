@@ -36,3 +36,22 @@ header {
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
   letter-spacing: 0.2rem;
 }
+
+@media (max-width: 768px) {
+  .headerWrapper img {
+    height: 60px;
+    border-radius: 12px;
+  }
+
+  .headerWrapper img {
+    left: 14px;
+    transform: rotate(-15deg);
+    width: 48px;
+    height: 48px;
+  }
+
+  .headerTitle {
+    font-size: 36px;
+    letter-spacing: 0.1rem;
+  }
+}
