@@ -9,7 +9,7 @@ const TodoInput = ({ handleAddTodo }) => {
   };
 
   const handleSubmit = () => {
-    if (!textValue.trim()) return; // boş eklemeyi engelle
+    if (!textValue.trim()) return;
     handleAddTodo(textValue);
     setTextValue("");
   };

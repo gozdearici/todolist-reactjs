@@ -1,10 +1,12 @@
 import "./App.css";
 import Header from "./components/Header/Header";
 import { useEffect, useState } from "react";
-import TodoInput from "../src/components/TodoInput/TodoInput";
 import TodoList from "../src/components/TodoList/TodoList";
 import Tabs from "./components/Tabs/Tabs";
 import Footer from "./components/Footer/Footer";
+import ModalAddTodo from "./components/ModalAddTodo/ModalAddTodo";
+import SearchInput from "./components/SearchInput/SearchInput";
+import { addTodo, completeTodo, deleteTodo } from "./utils/todoHandler.js";
 
 function App() {
   const [todos, setTodos] = useState([
@@ -17,43 +19,20 @@ function App() {
     },
   ]);
   const [selectedTab, setSelectedTab] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredTodos = todos.filter((todo) => todo.task.toLowerCase().includes(searchQuery.toLowerCase()));
 
   const handleAddTodo = (newTodo) => {
-    const now = new Date();
-    const newTodoList = [
-      ...todos,
-      {
-        id: crypto.randomUUID(),
-        task: newTodo,
-        isCompleted: false,
-        createdAt: now.toLocaleString(),
-        completedAt: "Not completed yet",
-      },
-    ];
-    setTodos(newTodoList);
-    handleSaveData(newTodoList);
+    addTodo(filteredTodos, newTodo, setTodos, handleSaveData);
   };
 
   const handleCompleteTodo = (id) => {
-    const newTodoList = todos.map((todo) => {
-      if (todo.id !== id) return todo;
-
-      const now = new Date();
-      return {
-        ...todo,
-        isCompleted: !todo.isCompleted,
-        completedAt: !todo.isCompleted ? now.toLocaleString() : "Not completed yet",
-      };
-    });
-
-    setTodos(newTodoList);
-    handleSaveData(newTodoList);
+    completeTodo(id, filteredTodos, setTodos, handleSaveData);
   };
 
   const handleDeleteTodo = (id) => {
-    const newTodoList = todos.filter((todo) => todo.id !== id);
-    setTodos(newTodoList);
-    handleSaveData(newTodoList);
+    deleteTodo(id, filteredTodos, setTodos, handleSaveData);
   };
 
   const handleSaveData = (currentTodos) => {
@@ -71,11 +50,12 @@ function App() {
   return (
     <>
       <Header />
-      <Tabs todos={todos} selectedTab={selectedTab} setSelectedTab={setSelectedTab} />
+      <Tabs todos={filteredTodos} selectedTab={selectedTab} setSelectedTab={setSelectedTab} />
       <main>
-        <TodoInput handleAddTodo={handleAddTodo} />
+        <SearchInput searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+        <ModalAddTodo handleAddTodo={handleAddTodo} />
         <TodoList
-          todos={todos}
+          todos={filteredTodos}
           selectedTab={selectedTab}
           handleDeleteTodo={handleDeleteTodo}
           handleCompleteTodo={handleCompleteTodo}
